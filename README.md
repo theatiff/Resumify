@@ -1,4 +1,5 @@
-yy
+
+
 # Resumify – Simplify Your Career Journey.
 
 give small decription of repo that is ollama base  repo
