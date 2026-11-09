@@ -1,4 +1,3 @@
-ww
 
 # Resumify – Simplify Your Career Journey.
 
