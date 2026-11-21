@@ -196,4 +196,4 @@ resumify.ai.timeout-seconds=240
 
 ## 📜 License
 
-Add your chosen project license here. Check the licenses of third-party libraries, fonts, icons, and other assets separately.
+Apache License 2.0 
