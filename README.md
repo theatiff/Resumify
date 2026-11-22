@@ -1,4 +1,4 @@
-e22111a
+qqe22111a
 #  RESUMIFY
 
 **RESUMIFY** is an AI-powered resume builder that helps you create professional resumes using simple text prompts. Describe your education, skills, projects, and experience, and let AI generate a structured resume that you can review, edit, customize, and download as a PDF.
