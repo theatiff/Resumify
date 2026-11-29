@@ -86,13 +86,13 @@ const LoadingOverlay = () => {
 const EXAMPLE_PROMPT = `Atif Khan
 AI/ML Specialist & Full-Stack Developer
 
-Email: theatiff@example.com
-Phone: +91 9368 1234
+Email: theatiff@gmail.com
+Phone: +91 12345 54321
 Location: India
 GitHub: github.com/theatiff
 
 Experience: 1 year
-Education: B.Tech in Computer Science (2026)
+Education: B.Tech in Computer Science
 Skills: Python, Java, React, Spring Boot, MySQL, Git
 Project: Student Performance Prediction
 Languages: English, Hindi
