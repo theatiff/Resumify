@@ -83,11 +83,20 @@ const LoadingOverlay = () => {
   );
 };
 
-const EXAMPLE_PROMPT =
-"My name is Atif Khan, an AI/ML Specialist and Full-Stack Developer from __, India. Email: Example@gmail.com, Phone: +91 93681 xxxxx, GitHub: github.com/theatiff. " +
-"I have 1 year of experience as a Full-Stack Developer at a tech company (Jan 202x - Present), where I build REST APIs with Spring Boot and React dashboards. " +
-"Skills: JavaScript, Spring Boot, React, MySQL, Git. B.Tech in Computer Science from a university, graduated in 2026. " +
-"Project: Student Performance Prediction, Student-Performance-ML-Model. Languages: English, Hindi. Interests: Open-source development, chess.";
+const EXAMPLE_PROMPT = `Atif Khan
+AI/ML Specialist & Full-Stack Developer
+
+Email: theatiff@example.com
+Phone: +91 9368 1234
+Location: India
+GitHub: github.com/theatiff
+
+Experience: 1 year
+Education: B.Tech in Computer Science (2026)
+Skills: Python, Java, React, Spring Boot, MySQL, Git
+Project: Student Performance Prediction
+Languages: English, Hindi
+Interests: Chess, Open-source Development`;
 
 /* ---------- edit-form field definitions ---------- */
 const SECTIONS = [
