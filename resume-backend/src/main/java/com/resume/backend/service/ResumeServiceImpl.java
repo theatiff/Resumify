@@ -1,22 +1,16 @@
 package com.resume.backend.service;
 
-<<<<<<< HEAD
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-=======
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.prompt.Prompt;
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.io.InputStream;
-<<<<<<< HEAD
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -24,21 +18,13 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
-=======
-import java.nio.charset.StandardCharsets;
-import java.util.*;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
 
 @Service
 public class ResumeServiceImpl implements ResumeService {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
-<<<<<<< HEAD
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
             .build();
@@ -61,18 +47,7 @@ public class ResumeServiceImpl implements ResumeService {
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
         this.aiMock = aiMock;
         this.timeoutSeconds = timeoutSeconds;
-=======
-    private final ChatClient chatClient;
 
-    @Value("${spring.ai.mock:false}")
-    private boolean aiMock;
-
-    @Value("${resumify.ai.timeout-seconds:240}")
-    private long timeoutSeconds = 240;
-
-    public ResumeServiceImpl(ChatClient.Builder builder) {
-        this.chatClient = builder.build();
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
     }
 
     @Override
@@ -83,24 +58,17 @@ public class ResumeServiceImpl implements ResumeService {
             return result(null, PromptResumeFallback.build(""), "fallback", "Prompt was empty.");
         }
 
-<<<<<<< HEAD
         // Sample mode (resumify.ai.mock=true) - still built from the user's own prompt
         if (aiMock) {
             return result(null, PromptResumeFallback.build(description), "fallback",
                     "Mock mode is ON (resumify.ai.mock=true). Resume was built from your prompt without AI.");
-=======
-        // Sample mode (spring.ai.mock=true) - still built from the user's own prompt
-        if (aiMock) {
-            return result(null, PromptResumeFallback.build(description), "fallback",
-                    "Mock mode is ON (spring.ai.mock=true). Resume was built from your prompt without AI.");
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
         }
 
         String promptContent = putValuesToTemplate(
                 loadPromptFromFile("resume_prompt.txt"),
                 Map.of("userDescription", description));
 
-<<<<<<< HEAD
         // No key configured -> the website still works through the fallback
         if (apiKey.isEmpty()) {
             System.err.println("GEMINI_API_KEY is not set - using the fallback resume builder.");
@@ -119,18 +87,7 @@ public class ResumeServiceImpl implements ResumeService {
             System.err.println("AI generation failed: " + e.getMessage());
             return result(null, PromptResumeFallback.build(description), "fallback",
                     "The AI service (Gemini) was not reachable or timed out. Resume was built directly from your prompt instead.");
-=======
-        String response;
-        try {
-            Prompt prompt = new Prompt(promptContent);
-            response = CompletableFuture
-                    .supplyAsync(() -> chatClient.prompt(prompt).call().content())
-                    .get(timeoutSeconds, TimeUnit.SECONDS);
-        } catch (Exception e) {
-            System.err.println("AI generation failed: " + e);
-            return result(null, PromptResumeFallback.build(description), "fallback",
-                    "AI model (Ollama) was not reachable or timed out. Resume was built directly from your prompt instead.");
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
         }
 
         Map<String, Object> parsed = parseMultipleResponses(response == null ? "" : response);
@@ -154,7 +111,6 @@ public class ResumeServiceImpl implements ResumeService {
         return m;
     }
 
-<<<<<<< HEAD
     /**
      * Calls Google Gemini (generateContent REST API) from the backend and returns the reply text.
      * The key is sent in the x-goog-api-key header, so it never appears in a URL or in logs.
@@ -213,8 +169,7 @@ public class ResumeServiceImpl implements ResumeService {
         return text.toString();
     }
 
-=======
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
     // Works both from IDE and from inside a packaged .jar
     String loadPromptFromFile(String filename) throws IOException {
         try (InputStream in = new ClassPathResource(filename).getInputStream()) {

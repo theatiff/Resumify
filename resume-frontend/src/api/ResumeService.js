@@ -1,6 +1,5 @@
 import axios from "axios";
 
-<<<<<<< HEAD
 // Backend URL. Set VITE_API_URL (e.g. your Render URL) in Cloudflare Pages.
 // Locally it falls back to http://localhost:8080.
 export const baseURLL = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
@@ -39,19 +38,7 @@ export const generateResume = async (description) => {
     { userDescription: description },
     { headers: { "X-Visitor-Id": getVisitorId() } }
   );
-=======
-export const baseURLL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
-export const axiosInstance = axios.create({
-  baseURL: baseURLL,
-  timeout: 5 * 60 * 1000, // local AI models can be slow
-});
-
-export const generateResume = async (description) => {
-  const response = await axiosInstance.post("/api/v1/resume/generate", {
-    userDescription: description,
-  });
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
 
   return response.data;
 };

@@ -3,20 +3,12 @@ package com.resume.backend.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-<<<<<<< HEAD
-=======
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.prompt.Prompt;
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
 
 import java.io.IOException;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
-<<<<<<< HEAD
 
 class ResumeServiceImplTest {
 
@@ -32,37 +24,18 @@ class ResumeServiceImplTest {
             }
         };
     }
-=======
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
-class ResumeServiceImplTest {
-
-
-    @Mock
-    private ChatClient.Builder chatClientBuilder;
-
-    @Mock
-    private ChatClient chatClient;
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
 
     private ResumeServiceImpl resumeService;
 
     @BeforeEach
     void setUp() {
-<<<<<<< HEAD
         resumeService = serviceReplying("");
-=======
-        when(chatClientBuilder.build()).thenReturn(chatClient);
-        resumeService = new ResumeServiceImpl(chatClientBuilder);
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
     }
 
     @Test
     void testGenerateResumeResponseSuccess() throws IOException {
-<<<<<<< HEAD
         String reply = "```json\n{\"personalInformation\": {\"fullName\": \"John Doe\"}, \"skills\": []}\n```";
         resumeService = serviceReplying(reply);
 
@@ -128,33 +101,7 @@ class ResumeServiceImplTest {
         String body = "{\"promptFeedback\":{\"blockReason\":\"SAFETY\"}}";
 
         assertThrows(IOException.class, () -> ResumeServiceImpl.extractGeminiText(body));
-=======
-        String userInput = "I am a Java developer with 5 years of experience";
-        String mockResponse = "<think>Processing resume data</think>\n```json\n{\"name\": \"John Doe\", \"experience\": \"5 years\"}\n```";
 
-        ChatClient.CallResponseSpec responseSpec = mock(ChatClient.CallResponseSpec.class);
-        ChatClient.ChatClientRequestSpec requestSpec = mock(ChatClient.ChatClientRequestSpec.class);
-
-        // Stub only what ResumeServiceImpl.generateResumeResponse() actually calls.
-        // It executes: chatClient.prompt(prompt).call().content()
-        when(chatClient.prompt(any(Prompt.class))).thenReturn(requestSpec);
-        when(requestSpec.call()).thenReturn(responseSpec);
-        when(responseSpec.content()).thenReturn(mockResponse);
-
-
-
-
-
-
-
-        Map<String, Object> result = resumeService.generateResumeResponse(userInput);
-
-        assertNotNull(result);
-        assertTrue(result.containsKey("think"));
-        assertTrue(result.containsKey("data"));
-        assertNotNull(result.get("think"));
-        assertEquals("Processing resume data", result.get("think"));
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
     }
 
     @Test
@@ -208,11 +155,8 @@ class ResumeServiceImplTest {
 
     @Test
     void testPutValuesToTemplate() {
-<<<<<<< HEAD
         resumeService = serviceReplying("");
-=======
-        resumeService = new ResumeServiceImpl(chatClientBuilder);
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
         String template = "Hello {{name}}, your experience is {{experience}} years";
         Map<String, String> values = Map.of(
                 "name", "John Doe",
@@ -226,11 +170,8 @@ class ResumeServiceImplTest {
 
     @Test
     void testPutValuesToTemplateWithMultipleOccurrences() {
-<<<<<<< HEAD
         resumeService = serviceReplying("");
-=======
-        resumeService = new ResumeServiceImpl(chatClientBuilder);
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
         String template = "{{skill}} is a {{skill}} technology";
         Map<String, String> values = Map.of("skill", "Java");
 
@@ -241,11 +182,8 @@ class ResumeServiceImplTest {
 
     @Test
     void testPutValuesToTemplateWithNoValues() {
-<<<<<<< HEAD
         resumeService = serviceReplying("");
-=======
-        resumeService = new ResumeServiceImpl(chatClientBuilder);
->>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
+
         String template = "Hello {{name}}";
         Map<String, String> values = Map.of();
 

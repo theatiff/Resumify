@@ -1,0 +1,14 @@
+com\resume\backend\service\PromptResumeFallback.class
+com\resume\backend\ResumeRequest.class
+com\resume\backend\controller\ResumeController.class
+com\resume\backend\ResumeAiBackendApplication.class
+com\resume\backend\controller\ContactController.class
+com\resume\backend\config\CorsConfig.class
+com\resume\backend\ContactRequest.class
+com\resume\backend\service\UsageLimitService$LimitExceededException.class
+com\resume\backend\service\UsageLimitService.class
+com\resume\backend\service\ResumeService.class
+com\resume\backend\service\ResumeServiceImpl.class
+com\resume\backend\config\CorsConfig$1.class
+com\resume\backend\service\ContactService.class
+com\resume\backend\service\UsageLimitService$LimitType.class

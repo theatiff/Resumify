@@ -1,0 +1,5 @@
+com\resume\backend\service\ResumeServiceImplTest.class
+com\resume\backend\service\UsageLimitServiceTest.class
+com\resume\backend\service\UsageLimitServiceTest$MutableClock.class
+com\resume\backend\service\ResumeServiceImplTest$1.class
+com\resume\backend\ResumeAiBackendApplicationTests.class
