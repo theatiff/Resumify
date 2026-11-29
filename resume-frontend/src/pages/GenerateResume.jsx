@@ -75,7 +75,11 @@ const LoadingOverlay = () => {
         </ul>
 
         <p className="mt-6 text-xs text-[#8a7261]">
+<<<<<<< HEAD
           {seconds}s elapsed. This usually takes a few seconds, but the first request after a quiet period can take up to a minute. Please do not close this page.
+=======
+          {seconds}s elapsed. This can take up to 1-2 minutes. Please do not close this page.
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
         </p>
       </div>
     </div>
@@ -272,7 +276,10 @@ const GenerateResume = () => {
   const [view, setView] = useState(saved?.data ? "resume" : "prompt"); // prompt | resume | edit
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
+<<<<<<< HEAD
   const [limitMessage, setLimitMessage] = useState(""); // shown when a daily limit is reached
+=======
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
 
   const resumeRef = useRef(null);
   const location = useLocation();
@@ -300,7 +307,10 @@ const GenerateResume = () => {
       }
       setData(null);
       setDescription("");
+<<<<<<< HEAD
       setLimitMessage("");
+=======
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
       setView("prompt");
     }
   }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -321,7 +331,10 @@ const GenerateResume = () => {
     }
     try {
       setLoading(true);
+<<<<<<< HEAD
       setLimitMessage("");
+=======
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
       const response = await generateResume(description);
       const newData = normalizeResume(response.data ?? response);
       setData(newData);
@@ -336,6 +349,7 @@ const GenerateResume = () => {
           position: "top-center",
         });
       } else {
+<<<<<<< HEAD
         const left = response.remainingToday;
         toast.success(
           typeof left === "number"
@@ -360,6 +374,16 @@ const GenerateResume = () => {
           "Could not reach the server. It may be waking up - please wait a minute and try again."
         );
       }
+=======
+        toast.success("Your resume is ready!", { position: "top-center" });
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error(
+        error?.response?.data?.error ||
+          "Could not reach the server. Is the backend running on port 8080?"
+      );
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
     } finally {
       setLoading(false);
     }
@@ -398,6 +422,7 @@ const GenerateResume = () => {
       </div>
 
       <div className="rounded-3xl bg-white border border-base-300 shadow-xl p-5 sm:p-8">
+<<<<<<< HEAD
         {limitMessage && (
           <div role="alert" className="alert alert-warning mb-5 rounded-2xl text-sm">
             <span>
@@ -405,6 +430,8 @@ const GenerateResume = () => {
             </span>
           </div>
         )}
+=======
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
         <div className="flex items-center justify-between mb-2">
           <span className="font-semibold text-secondary">Your prompt</span>
           <button
@@ -458,7 +485,11 @@ const GenerateResume = () => {
         </div>
         {loading && (
           <p className="text-center text-sm text-[#8a7261] mt-4">
+<<<<<<< HEAD
             Our AI is writing your resume. This usually takes a few seconds.
+=======
+            Our AI is writing your resume. This can take up to a minute or two.
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
           </p>
         )}
       </div>

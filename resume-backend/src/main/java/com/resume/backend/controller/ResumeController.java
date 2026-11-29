@@ -2,15 +2,19 @@ package com.resume.backend.controller;
 
 import com.resume.backend.ResumeRequest;
 import com.resume.backend.service.ResumeService;
+<<<<<<< HEAD
 import com.resume.backend.service.UsageLimitService;
 import com.resume.backend.service.UsageLimitService.LimitExceededException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
+=======
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
+<<<<<<< HEAD
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -40,11 +44,30 @@ public class ResumeController {
             @RequestHeader(value = "X-Visitor-Id", required = false) String visitorId)
             throws IOException {
 
+=======
+import java.util.Map;
+
+@RestController
+@CrossOrigin("*")
+@RequestMapping("/api/v1/resume")
+public class ResumeController {
+
+    private final ResumeService resumeService;
+
+    public ResumeController(ResumeService resumeService) {
+        this.resumeService = resumeService;
+    }
+
+    @PostMapping("/generate")
+    public ResponseEntity<Map<String, Object>> getResumeData(@RequestBody ResumeRequest resumeRequest)
+            throws IOException {
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
         if (resumeRequest == null || resumeRequest.userDescription() == null
                 || resumeRequest.userDescription().isBlank()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", "Please write a description about yourself."));
         }
+<<<<<<< HEAD
         if (resumeRequest.userDescription().length() > maxInputChars) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", "Your description is too long. Please keep it under "
@@ -84,5 +107,8 @@ public class ResumeController {
                 usageLimitService.release(visitorId);
             }
         }
+=======
+        return ResponseEntity.ok(resumeService.generateResumeResponse(resumeRequest.userDescription()));
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
     }
 }

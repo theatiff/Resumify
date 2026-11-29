@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
+<<<<<<< HEAD
+=======
+@CrossOrigin("*")
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
 @RequestMapping("/api/v1/contact")
 public class ContactController {
 

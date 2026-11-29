@@ -6,7 +6,11 @@ import java.util.regex.Pattern;
 
 /**
  * Builds a resume straight from the user's prompt (no AI) so the website still
+<<<<<<< HEAD
  * works when the AI service (Gemini) is unavailable. It only uses what the user actually wrote.
+=======
+ * works when Ollama is offline. It only uses what the user actually wrote.
+>>>>>>> 09d7174a9b5362cfd7c86e1fb3e5cc13f7c4d76f
  */
 final class PromptResumeFallback {
 
