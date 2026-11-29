@@ -4,8 +4,6 @@
  
 AI generation uses the **Google Gemini API (`gemini-2.5-flash`)**. The API is called only from the Spring Boot backend, so the key is never exposed in the browser or on GitHub.
  
-**Live demo:** https://myresumify.pages.dev
- 
 ---
  
 ## Features
