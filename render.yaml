@@ -1,0 +1,13 @@
+# Render Blueprint: New + > Blueprint, pick this repository.
+services:
+  - type: web
+    name: resumify-backend
+    runtime: docker
+    rootDir: resume-backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # you type the value in the Render dashboard, it is never stored in GitHub
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false          # your Cloudflare Pages URL, e.g. https://resumify.pages.dev
