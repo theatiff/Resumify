@@ -213,6 +213,24 @@ resumify.limit.zone=UTC
 - ATS compatibility checks
 - More customization options
 ## License
- 
-Apache License 2.0
- 
+
+ ## License
+
+This project is licensed under the Apache License 2.0. You are free to use, modify, and distribute this project according to the license terms.
+
+See the [LICENSE](LICENSE) and [NOTICE](NOTICE) files for details.
+
+## Author
+
+**Atif Khan**
+Specialization in Artificial Intelligence and Machine Learning
+
+## Find Me Online
+For questions, suggestions, or feedback, feel free to connect with me.
+
+* **Portfolio:** [Webspace](https://theatif.netlify.app/)
+* **GitHub:** [Atif Khan](https://github.com/theatiff/)
+
+## Disclaimer
+
+ Resumify uses AI, which can make mistakes, so please review your resume before using it. Your text is sent to Google Gemini to generate it, so don't enter sensitive information.
