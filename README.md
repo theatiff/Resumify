@@ -210,7 +210,6 @@ resumify.limit.zone=UTC
 - Job-description-based resume customization
 - ATS compatibility checks
 - More customization options
-## License
 
  ## License
 
