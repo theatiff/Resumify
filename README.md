@@ -1,6 +1,10 @@
 # Resumify
  
 **Resumify** is an AI-powered resume builder. Describe your education, skills, projects and experience in plain words, and Resumify turns it into a structured resume that you can review, edit, change the template of, and download as a PDF.
+
+##
+![Resumify home page](screenshots/screenshot.png)
+##
  
 AI generation uses the **Google Gemini API (`gemini-2.5-flash`)**. The API is called only from the Spring Boot backend, so the key is never exposed in the browser or on GitHub.
  
